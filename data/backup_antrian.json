@@ -1,0 +1,49 @@
+{
+  "tanggal": "2026-05-21",
+  "data": [
+    {
+      "nomor_antrian": 1,
+      "kode_antrian": "A001",
+      "nama": "Yudhistira Arya Kalimusada",
+      "no_hp": "085169536012",
+      "poli": "Poli Umum",
+      "status": "selesai",
+      "waktu_daftar": "2026-05-21 04:26:36",
+      "waktu_panggil": "2026-05-21 04:27:25",
+      "loket": 1
+    },
+    {
+      "nomor_antrian": 1,
+      "kode_antrian": "C001",
+      "nama": "Pasien-9090",
+      "no_hp": "",
+      "poli": "Poli Kandungan",
+      "status": "selesai",
+      "waktu_daftar": "2026-05-21 04:28:09",
+      "waktu_panggil": "2026-05-21 04:28:29",
+      "loket": 1
+    },
+    {
+      "nomor_antrian": 2,
+      "kode_antrian": "A002",
+      "nama": "Pasien-6080",
+      "no_hp": "",
+      "poli": "Poli Umum",
+      "status": "batal",
+      "waktu_daftar": "2026-05-21 04:45:43",
+      "waktu_panggil": "2026-05-21 04:59:28",
+      "loket": 1
+    },
+    {
+      "nomor_antrian": 2,
+      "kode_antrian": "C002",
+      "nama": "Pasien-7412",
+      "no_hp": "",
+      "poli": "Poli Kandungan",
+      "status": "dipanggil",
+      "waktu_daftar": "2026-05-21 05:01:13",
+      "waktu_panggil": "2026-05-21 11:46:12",
+      "loket": 1
+    }
+  ]
+}

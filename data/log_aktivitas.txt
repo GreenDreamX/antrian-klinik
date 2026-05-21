@@ -1,0 +1,142 @@
+[2026-05-21 03:39:19] Database diinisialisasi
+[2026-05-21 03:39:19] Server dimulai di http://0.0.0.0:8080
+[2026-05-21 03:40:38] Pasien baru: Yudhistira Arya Kalimusada (NIK: 1020304050607080)
+[2026-05-21 03:41:17] Antrian baru: A001 - Poli: Poli Umum - Jenis: reservasi
+[2026-05-21 03:41:17] Backup antrian: 0 record
+[2026-05-21 03:42:53] Antrian baru: A001 - Poli: Poli Umum - Jenis: reservasi
+[2026-05-21 03:42:53] Backup antrian: 0 record
+[2026-05-21 03:46:11] Antrian baru: B001 - Poli: Poli Anak - Jenis: reservasi
+[2026-05-21 03:46:11] Backup antrian: 0 record
+[2026-05-21 03:59:37] Database diinisialisasi
+[2026-05-21 03:59:37] Server dimulai di http://0.0.0.0:8080
+[2026-05-21 04:00:13] Antrian baru: A001 - Poli: Poli Umum - Jenis: reservasi
+[2026-05-21 04:00:13] Backup antrian: 0 record
+[2026-05-21 04:01:22] Antrian baru: B001 - Poli: Poli Anak - Jenis: reservasi
+[2026-05-21 04:01:22] Backup antrian: 0 record
+[2026-05-21 04:02:45] Server dihentikan
+[2026-05-21 04:11:11] Database diinisialisasi
+[2026-05-21 04:11:11] Server dimulai di http://0.0.0.0:8080
+[2026-05-21 04:12:18] Panggil: A001 ke Loket 1
+[2026-05-21 04:12:18] Backup antrian: 5 record
+[2026-05-21 04:12:45] Panggil: B001 ke Loket 2
+[2026-05-21 04:12:45] Backup antrian: 5 record
+[2026-05-21 04:13:58] Antrian selesai: ID 3
+[2026-05-21 04:13:58] Backup antrian: 5 record
+[2026-05-21 04:14:07] Antrian selesai: ID 1
+[2026-05-21 04:14:07] Backup antrian: 5 record
+[2026-05-21 04:14:15] Antrian selesai: ID 2
+[2026-05-21 04:14:15] Backup antrian: 5 record
+[2026-05-21 04:14:18] Antrian selesai: ID 5
+[2026-05-21 04:14:18] Backup antrian: 5 record
+[2026-05-21 04:14:19] Antrian selesai: ID 4
+[2026-05-21 04:14:19] Backup antrian: 5 record
+[2026-05-21 04:20:51] Server dihentikan
+[2026-05-21 04:23:46] Database diinisialisasi
+[2026-05-21 04:23:46] Server dimulai di http://0.0.0.0:8080
+[2026-05-21 04:25:35] Pasien baru: Yudhistira Arya Kalimusada (NIK: 1020304050607080)
+[2026-05-21 04:26:36] Antrian baru: A001 - Poli: Poli Umum - Jenis: reservasi
+[2026-05-21 04:26:36] Backup antrian: 1 record
+[2026-05-21 04:27:25] Panggil: A001 ke Loket 1
+[2026-05-21 04:27:25] Backup antrian: 1 record
+[2026-05-21 04:28:08] Pasien baru: Pasien-9090 (NIK: 1080807050609090)
+[2026-05-21 04:28:09] Antrian baru: C001 - Poli: Poli Kandungan - Jenis: walk-in
+[2026-05-21 04:28:09] Backup antrian: 2 record
+[2026-05-21 04:28:27] Antrian selesai: ID 1
+[2026-05-21 04:28:27] Backup antrian: 2 record
+[2026-05-21 04:28:29] Panggil: C001 ke Loket 1
+[2026-05-21 04:28:29] Backup antrian: 2 record
+[2026-05-21 04:43:08] Server dihentikan
+[2026-05-21 04:43:11] Database diinisialisasi
+[2026-05-21 04:43:11] Server dimulai di http://0.0.0.0:8080
+[2026-05-21 04:45:23] Antrian selesai: ID 2
+[2026-05-21 04:45:23] Backup antrian: 2 record
+[2026-05-21 04:45:43] Pasien baru: Pasien-6080 (NIK: 1070809040506080)
+[2026-05-21 04:45:43] Antrian baru: A002 - Poli: Poli Umum - Jenis: walk-in
+[2026-05-21 04:45:43] Backup antrian: 3 record
+[2026-05-21 04:45:57] Panggil: A002 ke Loket 1
+[2026-05-21 04:45:57] Backup antrian: 3 record
+[2026-05-21 04:46:16] Panggil: A002 ke Loket 1
+[2026-05-21 04:46:16] Backup antrian: 3 record
+[2026-05-21 04:46:24] Panggil: A002 ke Loket 1
+[2026-05-21 04:46:24] Backup antrian: 3 record
+[2026-05-21 04:46:27] Panggil: A002 ke Loket 1
+[2026-05-21 04:46:27] Backup antrian: 3 record
+[2026-05-21 04:46:30] Panggil: A002 ke Loket 1
+[2026-05-21 04:46:30] Backup antrian: 3 record
+[2026-05-21 04:46:33] Panggil: A002 ke Loket 1
+[2026-05-21 04:46:33] Backup antrian: 3 record
+[2026-05-21 04:46:37] Panggil: A002 ke Loket 1
+[2026-05-21 04:46:37] Backup antrian: 3 record
+[2026-05-21 04:46:39] Panggil: A002 ke Loket 1
+[2026-05-21 04:46:39] Backup antrian: 3 record
+[2026-05-21 04:46:42] Panggil: A002 ke Loket 1
+[2026-05-21 04:46:42] Backup antrian: 3 record
+[2026-05-21 04:46:44] Panggil: A002 ke Loket 1
+[2026-05-21 04:46:44] Backup antrian: 3 record
+[2026-05-21 04:46:48] Panggil: A002 ke Loket 1
+[2026-05-21 04:46:48] Backup antrian: 3 record
+[2026-05-21 04:46:51] Panggil: A002 ke Loket 1
+[2026-05-21 04:46:51] Backup antrian: 3 record
+[2026-05-21 04:46:59] Panggil: A002 ke Loket 1
+[2026-05-21 04:46:59] Backup antrian: 3 record
+[2026-05-21 04:47:07] Panggil: A002 ke Loket 1
+[2026-05-21 04:47:07] Backup antrian: 3 record
+[2026-05-21 04:47:13] Panggil: A002 ke Loket 1
+[2026-05-21 04:47:13] Backup antrian: 3 record
+[2026-05-21 04:47:15] Panggil: A002 ke Loket 1
+[2026-05-21 04:47:15] Backup antrian: 3 record
+[2026-05-21 04:47:17] Panggil: A002 ke Loket 1
+[2026-05-21 04:47:17] Backup antrian: 3 record
+[2026-05-21 04:47:20] Panggil: A002 ke Loket 1
+[2026-05-21 04:47:20] Backup antrian: 3 record
+[2026-05-21 04:47:20] Panggil: A002 ke Loket 1
+[2026-05-21 04:47:20] Backup antrian: 3 record
+[2026-05-21 04:47:24] Panggil: A002 ke Loket 1
+[2026-05-21 04:47:24] Backup antrian: 3 record
+[2026-05-21 04:50:42] Panggil: A002 ke Loket 1
+[2026-05-21 04:50:42] Backup antrian: 3 record
+[2026-05-21 04:50:46] Panggil: A002 ke Loket 1
+[2026-05-21 04:50:46] Backup antrian: 3 record
+[2026-05-21 04:50:48] Panggil: A002 ke Loket 1
+[2026-05-21 04:50:48] Backup antrian: 3 record
+[2026-05-21 04:53:24] Panggil: A002 ke Loket 1
+[2026-05-21 04:53:24] Backup antrian: 3 record
+[2026-05-21 04:53:34] Panggil: A002 ke Loket 1
+[2026-05-21 04:53:34] Backup antrian: 3 record
+[2026-05-21 04:55:03] Panggil: A002 ke Loket 1
+[2026-05-21 04:55:03] Backup antrian: 3 record
+[2026-05-21 04:55:06] Panggil: A002 ke Loket 1
+[2026-05-21 04:55:06] Backup antrian: 3 record
+[2026-05-21 04:55:09] Panggil: A002 ke Loket 1
+[2026-05-21 04:55:09] Backup antrian: 3 record
+[2026-05-21 04:55:12] Panggil: A002 ke Loket 1
+[2026-05-21 04:55:12] Backup antrian: 3 record
+[2026-05-21 04:55:14] Panggil: A002 ke Loket 1
+[2026-05-21 04:55:14] Backup antrian: 3 record
+[2026-05-21 04:55:18] Panggil: A002 ke Loket 1
+[2026-05-21 04:55:18] Backup antrian: 3 record
+[2026-05-21 04:55:20] Panggil: A002 ke Loket 1
+[2026-05-21 04:55:20] Backup antrian: 3 record
+[2026-05-21 04:55:23] Panggil: A002 ke Loket 1
+[2026-05-21 04:55:23] Backup antrian: 3 record
+[2026-05-21 04:55:27] Panggil: A002 ke Loket 1
+[2026-05-21 04:55:27] Backup antrian: 3 record
+[2026-05-21 04:59:28] Panggil: A002 ke Loket 1
+[2026-05-21 04:59:28] Backup antrian: 3 record
+[2026-05-21 04:59:41] Server dihentikan
+[2026-05-21 04:59:51] Database diinisialisasi
+[2026-05-21 04:59:51] Server dimulai di http://0.0.0.0:8080
+[2026-05-21 05:00:36] Antrian dibatalkan: ID 3
+[2026-05-21 05:01:13] Pasien baru: Pasien-7412 (NIK: 2807421536987412)
+[2026-05-21 05:01:13] Antrian baru: C002 - Poli: Poli Kandungan - Jenis: walk-in
+[2026-05-21 05:01:13] Backup antrian: 4 record
+[2026-05-21 05:01:27] Panggil: C002 ke Loket 1
+[2026-05-21 05:01:27] Backup antrian: 4 record
+[2026-05-21 05:01:37] Panggil: C002 ke Loket 1
+[2026-05-21 05:01:37] Backup antrian: 4 record
+[2026-05-21 11:45:19] Panggil: C002 ke Loket 1
+[2026-05-21 11:45:19] Backup antrian: 4 record
+[2026-05-21 11:45:25] Panggil: C002 ke Loket 1
+[2026-05-21 11:45:25] Backup antrian: 4 record
+[2026-05-21 11:46:12] Panggil: C002 ke Loket 1
+[2026-05-21 11:46:12] Backup antrian: 4 record

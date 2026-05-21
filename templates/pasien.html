@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Pasien - Klinik Telkom Medika</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #fff; color: #222; }
+nav { background: #c0392b; color: #fff; padding: 12px 20px; display: flex; gap: 12px; align-items: center; }
+nav h1 { font-size: 1.1rem; margin-right: auto; }
+nav button { background: #fff; color: #c0392b; border: none; padding: 6px 14px; cursor: pointer; font-size: 0.85rem; }
+nav button.aktif { background: #922b21; color: #fff; }
+.container { max-width: 800px; margin: 30px auto; padding: 0 16px; }
+.panel { display: none; }
+.panel.aktif { display: block; }
+h2 { font-size: 1.1rem; margin-bottom: 16px; color: #c0392b; border-bottom: 2px solid #c0392b; padding-bottom: 6px; }
+label { display: block; font-size: 0.85rem; margin-bottom: 4px; font-weight: bold; }
+input, select, textarea { width: 100%; padding: 8px; border: 1px solid #ccc; margin-bottom: 12px; font-size: 0.9rem; }
+.row { display: flex; gap: 12px; }
+.row > div { flex: 1; }
+button.btn { background: #c0392b; color: #fff; border: none; padding: 10px 20px; cursor: pointer; font-size: 0.9rem; margin-right: 8px; }
+button.btn:hover { background: #922b21; }
+button.btn-outline { background: #fff; color: #c0392b; border: 1px solid #c0392b; }
+.alert { padding: 10px; margin-bottom: 12px; border-left: 4px solid #c0392b; background: #fdecea; font-size: 0.88rem; }
+.alert.ok { border-color: #27ae60; background: #eafaf1; }
+.tiket { border: 2px solid #c0392b; padding: 24px; text-align: center; margin-top: 16px; }
+.tiket .kode { font-size: 3.5rem; font-weight: bold; color: #c0392b; }
+.tiket table { margin: 12px auto; font-size: 0.85rem; }
+.tiket td { padding: 4px 12px; text-align: left; }
+table.daftar { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+table.daftar th { background: #c0392b; color: #fff; padding: 8px; text-align: left; }
+table.daftar td { padding: 8px; border-bottom: 1px solid #eee; }
+.poli-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.poli-btn { padding: 10px 16px; border: 2px solid #ccc; background: #fff; cursor: pointer; font-size: 0.9rem; }
+.poli-btn.dipilih { border-color: #c0392b; background: #fdecea; color: #c0392b; font-weight: bold; }
+.dokter-list { margin-bottom: 12px; }
+.dokter-item { border: 1px solid #ccc; padding: 10px; margin-bottom: 6px; cursor: pointer; }
+.dokter-item.dipilih { border-color: #c0392b; background: #fdecea; }
+.step-info { font-size: 0.82rem; color: #666; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>PORTAL PASIEN KLINIK TELKOM MEDIKA</h1>
+  <button onclick="tampilPanel('p-masuk', this)" class="aktif">Login</button>
+  <button onclick="tampilPanel('p-daftar', this)">Daftar</button>
+  <button onclick="tampilPanel('p-reservasi', this)">Reservasi</button>
+  <button onclick="tampilPanel('p-riwayat', this)">Riwayat</button>
+</nav>
+
+<div class="container">
+
+  <div id="p-masuk" class="panel aktif">
+    <h2>Login Pasien</h2>
+    <div id="alert-masuk"></div>
+    <div class="row">
+      <div><label>NIK</label><input id="l-nik" placeholder="16 digit NIK"></div>
+      <div><label>Password</label><input id="l-pass" type="password" onkeydown="if(event.key==='Enter')login()"></div>
+    </div>
+    <button class="btn" onclick="login()">Login</button>
+    <button class="btn btn-outline" onclick="tampilPanel('p-daftar')">Belum punya akun</button>
+  </div>
+
+  <div id="p-daftar" class="panel">
+    <h2>Daftar Pasien Baru</h2>
+    <div id="alert-daftar"></div>
+    <div class="row">
+      <div><label>Nama Lengkap *</label><input id="r-nama"></div>
+      <div><label>NIK *</label><input id="r-nik" maxlength="16"></div>
+    </div>
+    <div class="row">
+      <div><label>Tanggal Lahir</label><input id="r-tgl" type="date"></div>
+      <div><label>Jenis Kelamin</label>
+        <select id="r-jk"><option value="">- Pilih -</option><option>Laki-laki</option><option>Perempuan</option></select>
+      </div>
+    </div>
+    <div class="row">
+      <div><label>No HP</label><input id="r-hp"></div>
+      <div><label>Email</label><input id="r-email" type="email"></div>
+    </div>
+    <div class="row">
+      <div><label>Password *</label><input id="r-pass" type="password"></div>
+      <div><label>Konfirmasi Password *</label><input id="r-pass2" type="password"></div>
+    </div>
+    <label>Alamat</label><textarea id="r-alamat" rows="2"></textarea>
+    <button class="btn" onclick="daftar()">Daftar</button>
+    <button class="btn btn-outline" onclick="tampilPanel('p-masuk')">Sudah punya akun</button>
+  </div>
+
+  <div id="p-reservasi" class="panel">
+    <h2>Reservasi Antrian</h2>
+    <div id="alert-res"></div>
+    <div id="res-login-info" class="alert">Silakan login terlebih dahulu.</div>
+
+    <div id="res-form" style="display:none">
+      <div id="res-step1">
+        <div class="step-info">Langkah 1 dari 3 - Pilih Poli</div>
+        <div class="poli-grid" id="poli-grid"></div>
+        <button class="btn" onclick="keStep(2)">Lanjut</button>
+      </div>
+
+      <div id="res-step2" style="display:none">
+        <div class="step-info">Langkah 2 dari 3 - Pilih Dokter</div>
+        <div class="dokter-list" id="dokter-list"></div>
+        <button class="btn btn-outline" onclick="keStep(1)">Kembali</button>
+        <button class="btn" onclick="keStep(3)">Lanjut</button>
+      </div>
+
+      <div id="res-step3" style="display:none">
+        <div class="step-info">Langkah 3 dari 3 - Konfirmasi</div>
+        <table class="daftar" style="margin-bottom:12px">
+          <tr><td><b>Poli</b></td><td id="konfirm-poli">-</td></tr>
+          <tr><td><b>Dokter</b></td><td id="konfirm-dokter">-</td></tr>
+          <tr><td><b>Pasien</b></td><td id="konfirm-pasien">-</td></tr>
+        </table>
+        <label>Catatan / Keluhan</label>
+        <textarea id="res-catatan" rows="2" style="margin-bottom:12px"></textarea>
+        <button class="btn btn-outline" onclick="keStep(2)">Kembali</button>
+        <button class="btn" onclick="submitReservasi()">Konfirmasi Reservasi</button>
+      </div>
+
+      <div id="res-step4" style="display:none">
+        <div class="tiket" id="tiket-res"></div>
+        <br>
+        <button class="btn" onclick="resetRes()">Reservasi Lagi</button>
+        <button class="btn btn-outline" onclick="tampilPanel('p-riwayat')">Lihat Riwayat</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="p-riwayat" class="panel">
+    <h2>Riwayat Antrian Hari Ini</h2>
+    <div id="alert-riwayat"></div>
+    <div id="riwayat-login" class="alert">Silakan login terlebih dahulu.</div>
+    <div id="riwayat-tabel" style="display:none">
+      <button class="btn" onclick="muatRiwayat()" style="margin-bottom:12px">Refresh</button>
+      <table class="daftar">
+        <thead><tr><th>Kode</th><th>Poli</th><th>Dokter</th><th>Jenis</th><th>Status</th><th>Loket</th><th>Waktu Daftar</th></tr></thead>
+        <tbody id="tbody-riwayat"><tr><td colspan="7">Memuat...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let sesi = null;
+let poliDipilih = null;
+let dokterDipilih = null;
+let semuaJadwal = [];
+
+function tampilPanel(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('aktif'));
+  document.getElementById(id).classList.add('aktif');
+  if (btn) {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('aktif'));
+    btn.classList.add('aktif');
+  }
+  if (id === 'p-reservasi') initReservasi();
+  if (id === 'p-riwayat') muatRiwayat();
+}
+
+function setAlert(id, pesan, ok) {
+  const el = document.getElementById(id);
+  el.innerHTML = pesan ? `<div class="alert ${ok ? 'ok' : ''}">${pesan}</div>` : '';
+}
+
+async function login() {
+  const nik = document.getElementById('l-nik').value.trim();
+  const pass = document.getElementById('l-pass').value;
+  if (!nik || !pass) { setAlert('alert-masuk', 'NIK dan password wajib diisi.'); return; }
+  const res = await fetch('/api/pasien/login', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({no_identitas: nik, password: pass})
+  });
+  const data = await res.json();
+  if (data.sukses) {
+    sesi = data.data;
+    setAlert('alert-masuk', `Login berhasil. Selamat datang, ${sesi.nama}.`, true);
+  } else {
+    setAlert('alert-masuk', 'NIK atau password salah.');
+  }
+}
+
+async function daftar() {
+  const nama = document.getElementById('r-nama').value.trim();
+  const nik = document.getElementById('r-nik').value.trim();
+  const pass = document.getElementById('r-pass').value;
+  const pass2 = document.getElementById('r-pass2').value;
+  if (!nama || !nik) { setAlert('alert-daftar', 'Nama dan NIK wajib diisi.'); return; }
+  if (nik.length !== 16) { setAlert('alert-daftar', 'NIK harus 16 digit.'); return; }
+  if (!pass || pass.length < 6) { setAlert('alert-daftar', 'Password minimal 6 karakter.'); return; }
+  if (pass !== pass2) { setAlert('alert-daftar', 'Konfirmasi password tidak cocok.'); return; }
+  const res = await fetch('/api/pasien/daftar', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      nama_lengkap: nama, no_identitas: nik,
+      tanggal_lahir: document.getElementById('r-tgl').value,
+      jenis_kelamin: document.getElementById('r-jk').value,
+      no_hp: document.getElementById('r-hp').value.trim(),
+      email: document.getElementById('r-email').value.trim(),
+      alamat: document.getElementById('r-alamat').value.trim(),
+      password: pass
+    })
+  });
+  const data = await res.json();
+  if (data.sukses) {
+    setAlert('alert-daftar', `Pendaftaran berhasil! ID: #${data.id}. Silakan login.`, true);
+  } else {
+    setAlert('alert-daftar', data.pesan);
+  }
+}
+
+async function initReservasi() {
+  if (!sesi) {
+    document.getElementById('res-login-info').style.display = '';
+    document.getElementById('res-form').style.display = 'none';
+    return;
+  }
+  document.getElementById('res-login-info').style.display = 'none';
+  document.getElementById('res-form').style.display = '';
+  const res = await fetch('/api/jadwal');
+  const data = await res.json();
+  semuaJadwal = data.data || [];
+  renderPoliGrid();
+  keStep(1);
+}
+
+const semuaPoli = ['Poli Umum','Poli Anak','Poli Kandungan','Poli Mata','Poli Jantung'];
+
+function renderPoliGrid() {
+  const grid = document.getElementById('poli-grid');
+  grid.innerHTML = semuaPoli.map(p =>
+    `<button class="poli-btn ${poliDipilih===p?'dipilih':''}" onclick="pilihPoli('${p}')">${p}</button>`
+  ).join('');
+}
+
+function pilihPoli(p) { poliDipilih = p; renderPoliGrid(); }
+
+function renderDokterList() {
+  const list = document.getElementById('dokter-list');
+  const filtered = semuaJadwal.filter(j => j.poli === poliDipilih);
+  if (!filtered.length) { list.innerHTML = '<p>Tidak ada dokter untuk poli ini.</p>'; return; }
+  list.innerHTML = filtered.map(d =>
+    `<div class="dokter-item ${dokterDipilih?.id===d.id?'dipilih':''}" onclick="pilihDokter(${JSON.stringify(d).replace(/"/g,'&quot;')})">
+      <b>${d.nama_dokter}</b> - ${d.spesialisasi}<br>
+      <small>${d.hari} | ${d.jam_mulai} - ${d.jam_selesai}</small>
+    </div>`
+  ).join('');
+}
+
+function pilihDokter(d) { dokterDipilih = d; renderDokterList(); }
+
+function keStep(n) {
+  if (n === 2 && !poliDipilih) { alert('Pilih poli terlebih dahulu.'); return; }
+  if (n === 3) {
+    document.getElementById('konfirm-poli').textContent = poliDipilih;
+    document.getElementById('konfirm-dokter').textContent = dokterDipilih ? dokterDipilih.nama_dokter : 'Dokter Umum';
+    document.getElementById('konfirm-pasien').textContent = sesi.nama;
+  }
+  if (n === 2) renderDokterList();
+  [1,2,3,4].forEach(i => {
+    document.getElementById(`res-step${i}`).style.display = i === n ? '' : 'none';
+  });
+}
+
+async function submitReservasi() {
+  const res = await fetch('/api/antrian/daftar', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      pasien_id: sesi.id, poli: poliDipilih,
+      dokter_id: dokterDipilih ? dokterDipilih.id : null,
+      jenis: 'reservasi',
+      catatan: document.getElementById('res-catatan').value
+    })
+  });
+  const data = await res.json();
+  if (data.sukses) {
+    const now = new Date().toLocaleTimeString('id-ID');
+    document.getElementById('tiket-res').innerHTML = `
+      <div style="font-size:0.85rem;margin-bottom:8px;">NOMOR ANTRIAN ANDA</div>
+      <div class="kode">${data.kode_antrian}</div>
+      <table><tr><td>Poli</td><td>${poliDipilih}</td></tr>
+      <tr><td>Urutan</td><td>#${data.nomor}</td></tr>
+      <tr><td>Jenis</td><td>Reservasi</td></tr>
+      <tr><td>Jam</td><td>${now}</td></tr></table>`;
+    keStep(4);
+  } else {
+    setAlert('alert-res', data.pesan);
+  }
+}
+
+function resetRes() { poliDipilih = null; dokterDipilih = null; keStep(1); renderPoliGrid(); }
+
+async function muatRiwayat() {
+  if (!sesi) {
+    document.getElementById('riwayat-login').style.display = '';
+    document.getElementById('riwayat-tabel').style.display = 'none';
+    return;
+  }
+  document.getElementById('riwayat-login').style.display = 'none';
+  document.getElementById('riwayat-tabel').style.display = '';
+  const res = await fetch(`/api/antrian?pasien_id=${sesi.id}`);
+  const data = await res.json();
+  const tbody = document.getElementById('tbody-riwayat');
+  if (!data.data.length) { tbody.innerHTML = '<tr><td colspan="7">Belum ada antrian hari ini.</td></tr>'; return; }
+  tbody.innerHTML = data.data.map(a =>
+    `<tr><td>${a.kode_antrian}</td><td>${a.poli}</td><td>${a.nama_dokter}</td>
+     <td>${a.jenis}</td><td>${a.status}</td><td>${a.loket||'-'}</td>
+     <td>${a.waktu_daftar ? a.waktu_daftar.slice(11,16) : '-'}</td></tr>`
+  ).join('');
+}
+</script>
+</body>
+</html>

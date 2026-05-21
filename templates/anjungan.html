@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anjungan Mandiri - Klinik Telkom Medika</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #fff; color: #222; text-align: center; }
+header { background: #c0392b; color: #fff; padding: 16px; }
+header h1 { font-size: 1.3rem; }
+header p { font-size: 0.85rem; margin-top: 4px; opacity: 0.85; }
+.container { max-width: 500px; margin: 30px auto; padding: 0 16px; }
+.panel { display: none; }
+.panel.aktif { display: block; }
+h2 { font-size: 1.1rem; margin-bottom: 16px; color: #c0392b; }
+.stat-row { display: flex; gap: 12px; justify-content: center; margin-bottom: 20px; }
+.stat-box { flex: 1; border: 1px solid #ccc; padding: 12px; }
+.stat-box .angka { font-size: 2rem; font-weight: bold; color: #c0392b; }
+.stat-box .label { font-size: 0.75rem; color: #666; }
+button.btn-besar { display: block; width: 100%; padding: 16px; font-size: 1rem; background: #c0392b; color: #fff; border: none; cursor: pointer; margin-bottom: 12px; }
+button.btn-besar:hover { background: #922b21; }
+button.btn-besar.outline { background: #fff; color: #c0392b; border: 2px solid #c0392b; }
+.poli-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.poli-btn { padding: 16px; border: 2px solid #ccc; background: #fff; cursor: pointer; font-size: 0.95rem; }
+.poli-btn.dipilih { border-color: #c0392b; background: #fdecea; color: #c0392b; font-weight: bold; }
+.nik-display { font-size: 2rem; font-weight: bold; letter-spacing: 4px; border: 2px solid #c0392b; padding: 16px; margin-bottom: 12px; min-height: 64px; word-break: break-all; color: #c0392b; }
+.keyboard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.key { padding: 18px; border: 1px solid #ccc; background: #f5f5f5; font-size: 1.2rem; font-weight: bold; cursor: pointer; }
+.key:active { background: #e0e0e0; }
+.key.del { background: #fdecea; color: #c0392b; border-color: #c0392b; }
+.btn-row { display: flex; gap: 8px; }
+.btn-row button { flex: 1; padding: 12px; font-size: 0.9rem; cursor: pointer; }
+.tiket { border: 2px solid #c0392b; padding: 24px; margin-bottom: 16px; }
+.tiket .kode { font-size: 4rem; font-weight: bold; color: #c0392b; margin: 8px 0; }
+.tiket table { margin: 12px auto; font-size: 0.85rem; text-align: left; }
+.tiket td { padding: 4px 10px; }
+.alert { padding: 10px; border-left: 4px solid #c0392b; background: #fdecea; margin-bottom: 12px; font-size: 0.9rem; }
+.countdown { font-size: 0.85rem; color: #666; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Anjungan Mandiri</h1>
+  <p id="jam-header">--:--:--</p>
+</header>
+
+<div class="container">
+
+  <div id="p-beranda" class="panel aktif">
+    <br>
+    <div class="stat-row">
+      <div class="stat-box"><div class="angka" id="s-menunggu">-</div><div class="label">Menunggu</div></div>
+      <div class="stat-box"><div class="angka" id="s-dipanggil">-</div><div class="label">Dipanggil</div></div>
+      <div class="stat-box"><div class="angka" id="s-selesai">-</div><div class="label">Selesai</div></div>
+    </div>
+    <button class="btn-besar" onclick="tampilPanel('p-pilih-poli')">Ambil Nomor Antrian (Walk-in)</button>
+    <button class="btn-besar outline" onclick="tampilPanel('p-nik-res')">Sudah Reservasi Online</button>
+  </div>
+
+  <div id="p-pilih-poli" class="panel">
+    <br><h2>Pilih Poli</h2>
+    <div class="poli-grid" id="poli-grid"></div>
+    <div class="btn-row">
+      <button class="btn-besar outline" onclick="tampilPanel('p-beranda')">Kembali</button>
+      <button class="btn-besar" onclick="tampilPanel('p-nik-walkin')">Lanjut</button>
+    </div>
+  </div>
+
+  <div id="p-nik-walkin" class="panel">
+    <br><h2>Masukkan NIK</h2>
+    <div class="nik-display" id="nik-display-w">_</div>
+    <p style="font-size:0.8rem;color:#666;margin-bottom:12px;">Nomor Induk Kependudukan (16 digit)</p>
+    <div class="keyboard" id="kb-walkin"></div>
+    <div class="btn-row">
+      <button class="btn-besar outline" onclick="tampilPanel('p-pilih-poli')">Kembali</button>
+      <button class="btn-besar" onclick="prosesWalkin()">Ambil Antrian</button>
+    </div>
+  </div>
+
+  <div id="p-nik-res" class="panel">
+    <br><h2>Masukkan NIK (Reservasi)</h2>
+    <div class="nik-display" id="nik-display-r">_</div>
+    <p style="font-size:0.8rem;color:#666;margin-bottom:12px;">Nomor Induk Kependudukan (16 digit)</p>
+    <div class="keyboard" id="kb-res"></div>
+    <div class="btn-row">
+      <button class="btn-besar outline" onclick="tampilPanel('p-beranda')">Kembali</button>
+      <button class="btn-besar" onclick="prosesKonfirmasiRes()">Konfirmasi</button>
+    </div>
+  </div>
+
+  <div id="p-tiket" class="panel">
+    <br>
+    <div class="tiket" id="tiket-isi"></div>
+    <div class="countdown">Kembali otomatis dalam <b id="hitung">10</b> detik</div>
+    <br>
+    <button class="btn-besar outline" onclick="resetKiosk()">Kembali ke Beranda</button>
+  </div>
+
+  <div id="p-error" class="panel">
+    <br>
+    <div class="alert" id="pesan-error">Terjadi kesalahan.</div>
+    <button class="btn-besar outline" onclick="resetKiosk()">Kembali ke Beranda</button>
+  </div>
+
+</div>
+
+<script>
+let poliDipilih = null;
+let nikW = '';
+let nikR = '';
+let timerHitung = null;
+
+const semuaPoli = ['Poli Umum','Poli Anak','Poli Kandungan','Poli Mata','Poli Jantung'];
+
+function tampilPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('aktif'));
+  document.getElementById(id).classList.add('aktif');
+  if (timerHitung) { clearInterval(timerHitung); timerHitung = null; }
+}
+
+function updateJam() {
+  document.getElementById('jam-header').textContent = new Date().toLocaleTimeString('id-ID');
+}
+setInterval(updateJam, 1000); updateJam();
+
+function buatKeyboard(varName, displayId, kbId) {
+  const kb = document.getElementById(kbId);
+  kb.innerHTML = '';
+  '1,2,3,4,5,6,7,8,9,,0,⌫'.split(',').forEach((k, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'key' + (k === '⌫' ? ' del' : '');
+    btn.textContent = k;
+    if (k === '') { btn.style.visibility = 'hidden'; }
+    btn.onclick = () => {
+      if (k === '⌫') { if (varName === 'W') nikW = nikW.slice(0,-1); else nikR = nikR.slice(0,-1); }
+      else if (k !== '') { if (varName === 'W' && nikW.length < 16) nikW += k; else if (varName === 'R' && nikR.length < 16) nikR += k; }
+      document.getElementById(displayId).textContent = (varName === 'W' ? nikW : nikR) || '_';
+    };
+    kb.appendChild(btn);
+  });
+}
+
+function renderPoliGrid() {
+  const grid = document.getElementById('poli-grid');
+  grid.innerHTML = semuaPoli.map(p =>
+    `<button class="poli-btn ${poliDipilih===p?'dipilih':''}" onclick="pilihPoli('${p}')">${p}</button>`
+  ).join('');
+}
+
+function pilihPoli(p) { poliDipilih = p; renderPoliGrid(); }
+
+async function muatStatistik() {
+  const res = await fetch('/api/statistik');
+  const data = await res.json();
+  if (data.sukses) {
+    document.getElementById('s-menunggu').textContent = data.data.menunggu || 0;
+    document.getElementById('s-dipanggil').textContent = data.data.dipanggil || 0;
+    document.getElementById('s-selesai').textContent = data.data.selesai || 0;
+  }
+}
+setInterval(muatStatistik, 5000); muatStatistik();
+
+async function prosesWalkin() {
+  if (!poliDipilih) { alert('Pilih poli terlebih dahulu.'); return; }
+  if (nikW.length !== 16) { alert('NIK harus 16 digit.'); return; }
+  let pasienId = null;
+  const cari = await fetch(`/api/pasien/cari?q=${nikW}`);
+  const dataCari = await cari.json();
+  const exact = (dataCari.data || []).find(p => p.no_identitas === nikW);
+  if (exact) {
+    pasienId = exact.id;
+  } else {
+    const daftar = await fetch('/api/pasien/daftar', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ nama_lengkap: `Pasien-${nikW.slice(-4)}`, no_identitas: nikW, password: nikW.slice(-6) })
+    });
+    const dd = await daftar.json();
+    if (dd.sukses) { pasienId = dd.id; }
+    else {
+      const ulang = await fetch(`/api/pasien/cari?q=${nikW}`);
+      const du = await ulang.json();
+      const ex2 = (du.data || []).find(p => p.no_identitas === nikW);
+      if (ex2) pasienId = ex2.id;
+    }
+  }
+  if (!pasienId) { tampilError('Gagal memproses data. Hubungi petugas.'); return; }
+  const antrian = await fetch('/api/antrian/daftar', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ pasien_id: pasienId, poli: poliDipilih, jenis: 'walk-in' })
+  });
+  const da = await antrian.json();
+  if (da.sukses) tampilTiket(da.kode_antrian, da.nomor, poliDipilih, 'Walk-in');
+  else tampilError(da.pesan || 'Gagal daftar antrian.');
+}
+
+async function prosesKonfirmasiRes() {
+  if (nikR.length !== 16) { alert('NIK harus 16 digit.'); return; }
+  const cari = await fetch(`/api/pasien/cari?q=${nikR}`);
+  const data = await cari.json();
+  const pasien = (data.data || []).find(p => p.no_identitas === nikR);
+  if (!pasien) { tampilError('NIK tidak ditemukan. Gunakan Walk-in atau daftar via Portal Pasien.'); return; }
+  const antrian = await fetch(`/api/antrian?pasien_id=${pasien.id}&status=menunggu`);
+  const da = await antrian.json();
+  const milik = (da.data || []).find(a => a.jenis === 'reservasi');
+  if (milik) tampilTiket(milik.kode_antrian, milik.nomor_antrian, milik.poli, 'Reservasi');
+  else tampilError('Tidak ada reservasi aktif untuk NIK ini hari ini.');
+}
+
+function tampilTiket(kode, nomor, poli, jenis) {
+  const now = new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
+  document.getElementById('tiket-isi').innerHTML = `
+    <div style="font-size:0.85rem">NOMOR ANTRIAN ANDA</div>
+    <div class="kode">${kode}</div>
+    <table><tr><td><b>Poli</b></td><td>${poli}</td></tr>
+    <tr><td><b>Urutan</b></td><td>#${nomor}</td></tr>
+    <tr><td><b>Jenis</b></td><td>${jenis}</td></tr>
+    <tr><td><b>Jam</b></td><td>${now}</td></tr></table>`;
+  tampilPanel('p-tiket');
+  let detik = 15;
+  document.getElementById('hitung').textContent = detik;
+  timerHitung = setInterval(() => {
+    detik--;
+    const el = document.getElementById('hitung');
+    if (el) el.textContent = detik;
+    if (detik <= 0) { clearInterval(timerHitung); resetKiosk(); }
+  }, 1000);
+}
+
+function tampilError(pesan) {
+  document.getElementById('pesan-error').textContent = pesan;
+  tampilPanel('p-error');
+}
+
+function resetKiosk() {
+  poliDipilih = null; nikW = ''; nikR = '';
+  const dw = document.getElementById('nik-display-w');
+  const dr = document.getElementById('nik-display-r');
+  if (dw) dw.textContent = '_';
+  if (dr) dr.textContent = '_';
+  renderPoliGrid();
+  tampilPanel('p-beranda');
+  muatStatistik();
+}
+
+renderPoliGrid();
+buatKeyboard('W', 'nik-display-w', 'kb-walkin');
+buatKeyboard('R', 'nik-display-r', 'kb-res');
+</script>
+</body>
+</html>

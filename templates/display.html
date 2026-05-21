@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Display Antrian - Klinik Telkom Medika</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; color: #333; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+header { background: #c0392b; color: #fff; padding: 15px 30px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 10; }
+header h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: 1px; }
+header .info-kanan { text-align: right; }
+header .jam { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+header .tanggal { font-size: 0.9rem; opacity: 0.9; }
+
+.main { flex: 1; display: flex; padding: 20px; gap: 20px; overflow: hidden; }
+
+.area-kiri { flex: 2; display: flex; flex-direction: column; gap: 20px; }
+.panggilan-utama { background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; border-bottom: 8px solid #c0392b; flex: 1; }
+.panggilan-utama .label { font-size: 1.2rem; color: #888; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; }
+.panggilan-utama .nomor { font-size: 10rem; font-weight: 900; color: #c0392b; line-height: 1; }
+.panggilan-utama .loket { font-size: 2.5rem; font-weight: 700; color: #2c3e50; margin-top: 10px; background: #fdecea; padding: 5px 30px; border-radius: 50px; }
+
+.loket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+.loket-mini-card { background: #fff; border-radius: 10px; padding: 15px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-top: 4px solid #ddd; transition: all 0.3s; }
+.loket-mini-card.aktif { border-top-color: #27ae60; }
+.loket-mini-card.memanggil { border-top-color: #f1c40f; animation: pulse 1.5s infinite; }
+.loket-mini-card.nonaktif { opacity: 0.5; background: #eee; }
+.loket-mini-card .l-nama { font-size: 0.8rem; color: #888; text-transform: uppercase; font-weight: bold; }
+.loket-mini-card .l-nomor { font-size: 2.2rem; font-weight: 700; color: #333; }
+
+.area-kanan { width: 350px; background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; overflow: hidden; }
+.sidebar-header { background: #2c3e50; color: #fff; padding: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; display: flex; justify-content: space-between; }
+.antrian-list { flex: 1; overflow-y: auto; }
+.item-list { display: flex; align-items: center; padding: 12px 15px; border-bottom: 1px solid #eee; }
+.item-list:last-child { border-bottom: none; }
+.item-list .i-kode { background: #fdecea; color: #c0392b; font-weight: 800; padding: 5px 10px; border-radius: 6px; min-width: 65px; text-align: center; margin-right: 15px; }
+.item-list .i-info { flex: 1; }
+.item-list .i-nama { font-weight: 600; font-size: 0.95rem; }
+.item-list .i-poli { font-size: 0.75rem; color: #888; }
+
+.ticker { background: #2c3e50; color: #fff; padding: 10px 0; overflow: hidden; white-space: nowrap; position: relative; }
+.ticker-content { display: inline-block; animation: scroll 40s linear infinite; padding-left: 100%; }
+.ticker-content span { margin-right: 50px; font-size: 0.9rem; opacity: 0.9; }
+
+@keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); box-shadow: 0 4px 20px rgba(241, 196, 15, 0.2); } 100% { transform: scale(1); } }
+
+.popup { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; z-index: 1000; }
+.popup.tampil { display: flex; animation: fadeIn 0.3s; }
+.popup-box { background: #fff; padding: 60px 100px; border-radius: 20px; text-align: center; border: 10px solid #c0392b; box-shadow: 0 0 50px rgba(192, 57, 43, 0.5); }
+.popup-box .p-label { font-size: 1.5rem; color: #888; letter-spacing: 5px; margin-bottom: 10px; }
+.popup-box .p-nomor { font-size: 12rem; font-weight: 900; color: #c0392b; line-height: 1; }
+.popup-box .p-loket { font-size: 4rem; font-weight: 700; color: #2c3e50; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<div id="popup" class="popup">
+  <div class="popup-box">
+    <div class="p-label">PANGGILAN ANTRIAN</div>
+    <div class="p-nomor" id="p-nomor">-</div>
+    <div class="p-loket" id="p-loket">-</div>
+  </div>
+</div>
+
+<header>
+  <h1>KLINIK TELKOM MEDIKA</h1>
+  <div class="info-kanan">
+    <div class="jam" id="jam">--:--:--</div>
+    <div class="tanggal" id="tanggal">--</div>
+  </div>
+</header>
+
+<div class="main">
+  <div class="area-kiri">
+    <div class="panggilan-utama">
+      <div class="label">Panggilan Sekarang</div>
+      <div class="nomor" id="main-nomor">-</div>
+      <div class="loket" id="main-loket">Menunggu...</div>
+    </div>
+    <div class="loket-grid" id="loket-grid"></div>
+  </div>
+
+  <div class="area-kanan">
+    <div class="sidebar-header">
+      <span>Antrian Berikutnya</span>
+      <span id="sd-menunggu" style="background:#c0392b;padding:2px 8px;border-radius:4px;font-size:0.7rem">0</span>
+    </div>
+    <div class="antrian-list" id="antrian-list"></div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-content">
+    <span>Selamat datang di Klinik Telkom Medika</span>
+    <span>Harap antri dengan tertib dan siapkan identitas Anda</span>
+    <span>Jam Operasional: Senin - Sabtu (08.00 - 20.00)</span>
+    <span>Kesehatan Anda adalah prioritas kami</span>
+  </div>
+</div>
+
+<script>
+let loketSebelumnya = {};
+let popupTimer = null;
+let currentUtterance = null;
+
+function updateJam() {
+  const now = new Date();
+  document.getElementById('jam').textContent = now.toLocaleTimeString('id-ID');
+  document.getElementById('tanggal').textContent = now.toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+}
+setInterval(updateJam, 1000); updateJam();
+
+async function muatLoket() {
+  const res = await fetch('/api/loket');
+  const data = await res.json();
+  const lokets = data.data || [];
+  const grid = document.getElementById('loket-grid');
+  grid.innerHTML = '';
+  
+  let panggilTerakhir = null;
+
+  lokets.forEach(l => {
+    const ada = l.antrian_sekarang && l.antrian_sekarang !== '-';
+    const aktif = l.status === 'aktif';
+    const key = `${l.id}-${l.antrian_sekarang}-${l.waktu_panggil}`;
+    
+    if (ada && aktif && loketSebelumnya[l.id] !== key) {
+      tampilPopup(l.antrian_sekarang, l.id, l.nama);
+      loketSebelumnya[l.id] = key;
+      panggilTerakhir = { nomor: l.antrian_sekarang, loket: l.nama };
+    } else if (!ada) { 
+      loketSebelumnya[l.id] = '-'; 
+    }
+    
+    if (ada && !panggilTerakhir) {
+        panggilTerakhir = { nomor: l.antrian_sekarang, loket: l.nama };
+    }
+
+    const kelas = !aktif ? 'nonaktif' : ada ? 'memanggil' : 'aktif';
+    const card = document.createElement('div');
+    card.className = `loket-mini-card ${kelas}`;
+    card.innerHTML = `
+      <div class="l-nama">${l.nama}</div>
+      <div class="l-nomor">${ada ? l.antrian_sekarang : (aktif ? '-' : 'TUTUP')}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  if (panggilTerakhir) {
+      document.getElementById('main-nomor').textContent = panggilTerakhir.nomor;
+      document.getElementById('main-loket').textContent = panggilTerakhir.loket;
+  }
+}
+
+async function muatAntrianMenunggu() {
+  const res = await fetch('/api/antrian?status=menunggu');
+  const data = await res.json();
+  const list = document.getElementById('antrian-list');
+  const antrian = data.data || [];
+  
+  document.getElementById('sd-menunggu').textContent = antrian.length;
+
+  if (!antrian.length) { 
+    list.innerHTML = '<div style="padding:40px;text-align:center;opacity:0.4;font-size:0.9rem">Belum ada antrian</div>'; 
+    return; 
+  }
+  
+  list.innerHTML = antrian.slice(0, 10).map((a, i) =>
+    `<div class="item-list">
+      <div class="i-kode">${a.kode_antrian}</div>
+      <div class="i-info">
+        <div class="i-nama">${a.nama_lengkap}</div>
+        <div class="i-poli">${a.poli}</div>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function panggilSuara(kode, namaLoket) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const kodeDibaca = kode.split('').join(' ');
+  const teks = `Nomor antrian, ${kodeDibaca}, di, ${namaLoket}`;
+  currentUtterance = new SpeechSynthesisUtterance(teks);
+  currentUtterance.lang = 'id-ID';
+  currentUtterance.rate = 0.8;
+  const voices = window.speechSynthesis.getVoices();
+  const idVoice = voices.find(v => v.lang.includes('id') || v.lang.includes('ID'));
+  if (idVoice) currentUtterance.voice = idVoice;
+  window.speechSynthesis.speak(currentUtterance);
+}
+
+window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+
+function tampilPopup(kode, loketId, namaLoket) {
+  if (popupTimer) clearTimeout(popupTimer);
+  const labelLoket = namaLoket || 'Loket ' + loketId;
+  
+  document.getElementById('p-nomor').textContent = kode;
+  document.getElementById('p-loket').textContent = labelLoket;
+  document.getElementById('popup').classList.add('tampil');
+  
+  panggilSuara(kode, labelLoket);
+  
+  popupTimer = setTimeout(() => document.getElementById('popup').classList.remove('tampil'), 6000);
+}
+
+async function refresh() {
+  await muatLoket();
+  await muatAntrianMenunggu();
+}
+
+setInterval(refresh, 3000);
+refresh();
+</script>
+</body>
+</html>
